@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xiangqi – för lärare och vuxna</title>
+<meta name="description" content="Xiangqi (象棋), kinesiskt schack – regler, de sju pjäserna, Lgr22, källor och diskussionsfrågor för lärare.">
+<link rel="icon" href="icon-180.png">
+<style>
+  :root { --ink:#3f3628; --muted:#7d6f57; --cream:#fffaf0; --accent:#a8322a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f4e7c9; color:var(--ink);
+         font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif; line-height:1.6; }
+  main { max-width:760px; margin:0 auto; padding:28px 16px 60px; }
+  h1 { font-size:30px; margin:12px 0 4px; }
+  .sub { color:var(--muted); margin:0 0 22px; }
+  section { background:var(--cream); border-radius:18px; padding:18px 20px; margin:16px 0;
+            box-shadow:0 2px 0 rgba(63,54,40,.08); }
+  h2 { font-size:20px; margin:0 0 10px; }
+  ul, ol { margin:0; padding-left:22px; }
+  li { margin:5px 0; }
+  a { color:#6b3b1f; }
+  a.btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none;
+          padding:12px 20px; border-radius:14px; font-weight:800; margin-top:8px; }
+  .citat { border-left:5px solid #f2c14e; padding:6px 0 6px 14px; color:#6b6046; }
+  .osaker { background:#fff4cf; border:2px dashed #d9a520; border-radius:14px; padding:10px 14px; }
+  .kalla { font-size:15px; color:var(--muted); }
+  .zh { font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif; }
+  footer { color:var(--muted); font-size:14px; margin-top:28px; text-align:center; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Xiangqi – kinesiskt schack</h1>
+  <p class="sub">Xiangqi (<span class="zh" lang="zh">象棋</span> <i>xiàngqí</i>) är ett strategispel för två
+  från Kina, släkt med schack. Brädet har en flod i mitten och ett palats på varje sida. För åk 4–9.</p>
+  <a class="btn" href="./">Öppna spelet</a>
+
+  <section>
+    <h2>Regler – så som appen spelar dem</h2>
+    <ul>
+      <li>Brädet har 9 × 10 linjer. Pjäserna står på korsningarna, inte i rutorna. Röd börjar.</li>
+      <li><b>Generalen</b> (帥 / 將) går ett steg rakt och får inte lämna palatset (3 × 3 punkter med kryss).
+      De två generalerna får aldrig stå på samma linje med tom väg emellan.</li>
+      <li><b>Rådgivaren</b> (仕 / 士) går ett steg snett och stannar i palatset.</li>
+      <li><b>Elefanten</b> (相 / 象) går exakt två steg snett, får inte hoppa över en pjäs i mitten och får inte gå över floden.</li>
+      <li><b>Hästen</b> (馬) går ett steg rakt och ett steg snett utåt. Står en pjäs på det första steget är vägen stängd.</li>
+      <li><b>Vagnen</b> (車) åker rakt hur långt som helst, som tornet i schack.</li>
+      <li><b>Kanonen</b> (炮) åker som vagnen, men för att ta en pjäs måste den hoppa över precis en pjäs.</li>
+      <li><b>Soldaten</b> (兵 / 卒) går ett steg framåt. När den gått över floden får den också gå åt sidan. Den går aldrig bakåt.</li>
+      <li>Den som sätter motståndarens general <b>schack matt</b> vinner. Den som inte har något tillåtet drag förlorar också (så är det i xiangqi).</li>
+      <li>Förenklat i appen: oavgjort om samma ställning kommer tre gånger eller om 60 drag var (120 halvdrag) går utan att någon tar en pjäs.
+      Turneringsreglerna om evig schack och evig jakt är inte med.</li>
+      <li>Tecknen varierar mellan spel: vissa röda pjäser skrivs också 傌, 俥 och 砲. Appen använder de vanligaste.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Så är appen byggd</h2>
+    <ul>
+      <li><b>Lär dig pjäserna</b>: sex korta uppgifter, en regel i taget – vagnen, hästen, kanonen, elefanten och floden,
+      generalen i palatset och till sist schack matt.</li>
+      <li><b>Spela mot Kotten</b> på tre nivåer. <i>Snäll</i> tittar bara på sitt eget drag och tar gärna en pjäs utan att
+      se faran – den går att slå för ett barn som just lärt sig. <i>Klurig</i> räknar två halvdrag framåt plus alla byten.
+      <i>Mästare</i> räknar så djupt den hinner på knappt en sekund.</li>
+      <li><b>Två spelare</b> på samma skärm. Ångra-knappen finns i båda lägena.</li>
+      <li>Svenska namn står under tecknen och kan döljas när eleven kan tecknen.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Vad eleven tränar</h2>
+    <ul>
+      <li><b>Strategi och att tänka flera drag framåt</b> – vad händer om jag gör så, och vad gör den andra då?</li>
+      <li><b>Sju kinesiska tecken</b> och att de betyder något: 車 vagn, 馬 häst, 象 elefant.</li>
+      <li><b>Jämförelse med schack</b>: samma familj men olika regler – vilka liknar varandra, och varför kan de ha blivit olika?</li>
+      <li><b>Källkritik</b>: vi vet inte säkert hur xiangqi och schack hänger ihop.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Koppling till Lgr22</h2>
+    <ul>
+      <li><b>Matematik</b> (alla stadier): strategier för problemlösning; logiska resonemang.</li>
+      <li><b>Historia</b>: progressionen från närområdet till Europa och världen; åk 7–9 tar upp högkulturer i bland annat Asien
+      (<a href="https://www.skolverket.se/download/18.68c99c081804c5929ea1376/1652438374459/pdf9789.pdf">Skolverket, Kommentarmaterial till kursplanen i historia, 2022</a>).</li>
+      <li><b>Geografi / SO</b>: världskartan, världsdelar och länder.</li>
+      <li><b>Läroplanens del 1</b>: förståelse för andra kulturer – ett spel som väldigt många barn med kinesisk eller vietnamesisk bakgrund känner igen.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Kulturen och historien</h2>
+    <ul>
+      <li>Spelet fick sin nuvarande form under Songdynastin (960–1279); de äldsta pjäserna som hittats är från Song och Yuan.
+      (<a href="https://en.wikipedia.org/wiki/Xiangqi">Wikipedia: Xiangqi</a>)</li>
+      <li>Floden kallas ”Chu-floden, Han-gränsen” (楚河 漢界) efter kriget mellan Chu och Han runt år 203 f.Kr.
+      (<a href="https://en.chinaculture.org/gb/en_chinaway/2003-12/31/content_44528.htm">China Culture</a>)</li>
+      <li>Pjäserna är brickor med tecken, inte figurer. I Vietnam heter spelet <i>cờ tướng</i>; Koreas <i>janggi</i> är en nära släkting.</li>
+      <li>Ordet 象 kan betyda både elefant och bild/figur – därför översätts namnet olika.</li>
+    </ul>
+    <p class="osaker"><b>Vi vet inte säkert:</b> många tror att xiangqi och schack båda kommer från det indiska spelet
+    chaturanga, men forskarna är inte överens om hur och när.</p>
+  </section>
+
+  <section>
+    <h2>Frågor att prata om</h2>
+    <ol>
+      <li>Vilken pjäs liknar tornet i schack? Vilken finns inte alls i schack?</li>
+      <li>Varför tror ni att elefanten inte får gå över floden?</li>
+      <li>Floden har fått namn efter ett krig för över 2 000 år sedan. Vilka namn i Sverige påminner om historia?</li>
+      <li>Hur kan man ta reda på hur gammalt ett spel är? Vad är en källa?</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>AI och data</h2>
+    <p>Texten, reglerna, Kottens tips och spelets datorspelare skrevs med hjälp av AI när spelet
+    byggdes och ligger färdiga i appen. När eleven spelar skickas ingenting till någon AI: Kotten är en
+    liten regelstyrd datorspelare som räknar i webbläsaren. Inget barns data lämnar enheten, och
+    eleven kan därför aldrig få ett oväntat svar. Fakta i texten har källor ovan; det vi inte vet
+    säkert är markerat.</p>
+  </section>
+
+  <section>
+    <h2>Bra att veta</h2>
+    <ul>
+      <li>Inga konton, ingen reklam, inga köp och ingen tidspress.</li>
+      <li>Fungerar på iPad, telefon och dator, stående och liggande, och offline efter första besöket.</li>
+      <li>Kartan bygger på Natural Earth (fri att använda). Bilderna visar material – trä, sten och metall – aldrig människor i dräkt.</li>
+      <li>Ingår i serien <b>Världens spel</b>: traditionella spel från hela världen, med samma kort om var spelet kommer ifrån.</li>
+    </ul>
+  </section>
+
+  <footer>Version 1 · uppdaterad 2026-12-08 · <a href="./">Till spelet</a></footer>
+</main>
+</body>
+</html>

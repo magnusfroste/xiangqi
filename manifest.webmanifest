@@ -1,0 +1,16 @@
+{
+  "name": "Xiangqi – kinesiskt schack",
+  "short_name": "Xiangqi",
+  "description": "Kinesiskt schack med flod, kanoner och palats. Lär dig sju kinesiska tecken och spela mot Kotten eller en kompis.",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4e7c9",
+  "theme_color": "#a8322a",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

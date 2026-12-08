@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xiangqi – kinesiskt schack</title>
+<meta name="description" content="Xiangqi (象棋) är kinesiskt schack med en flod mitt på brädet, kanoner och ett palats för generalen. Lär dig de sju pjäserna och deras kinesiska tecken, spela mot Kotten på tre nivåer eller mot en kompis. Fungerar offline.">
+<meta name="theme-color" content="#a8322a">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-08">
+<link rel="canonical" href="https://xiangqi.skolappar.org/">
+<meta property="og:title" content="Xiangqi – kinesiskt schack">
+<meta property="og:description" content="Kinesiskt schack med flod, kanoner och palats. Lär dig sju kinesiska tecken och spela mot Kotten eller en kompis.">
+<meta property="og:url" content="https://xiangqi.skolappar.org/">
+<meta property="og:image" content="https://xiangqi.skolappar.org/delningsbild.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root { --accent: #a8322a; }
+  .bradet { width: 100%; height: auto; max-width: 560px; max-height: calc(100dvh - 250px); display: block; touch-action: manipulation; }
+  @media (orientation: landscape) and (min-width: 760px) { .bradet { max-height: calc(100dvh - 110px); max-width: 640px; } }
+  .bradet .tra { fill: #e9c98f; stroke: #b88a4e; stroke-width: 3; }
+  .bradet .linjer line { stroke: #6b4a26; stroke-width: 2; }
+  .bradet .flod { font-size: 26px; fill: #8a6236; text-anchor: middle; font-family: "Noto Serif CJK SC", "Songti SC", serif; }
+  .bradet .flodsv { font-size: 14px; fill: #8a6236; text-anchor: middle; font-style: italic; }
+  .bradet .ruta { fill: transparent; cursor: pointer; }
+  .bradet .sista { fill: rgba(242, 193, 78, .45); }
+  .bradet .pjas { pointer-events: none; }
+  .bradet .skiva { fill: #fbf1dc; stroke: #9b7a4a; stroke-width: 2.5; }
+  .bradet .ring { fill: none; stroke-width: 1.5; }
+  .bradet .rod .ring { stroke: #b5302a; } .bradet .svart .ring { stroke: #2b2b2b; }
+  .bradet .tecken { font-size: 26px; text-anchor: middle; font-weight: 700;
+    font-family: "Noto Serif CJK SC", "Noto Sans CJK SC", "Songti SC", "PingFang SC", "Microsoft YaHei", serif; }
+  .bradet .rod .tecken { fill: #b5302a; } .bradet .svart .tecken { fill: #222; }
+  .bradet .svnamn { font-size: 12px; text-anchor: middle; fill: #5c4a33; font-weight: 700; }
+  .bradet .svnamn.lang { font-size: 10px; }
+  .bradet .vald .skiva { fill: #fff3b0; stroke: #e0a400; stroke-width: 4; }
+  .bradet .hotad .skiva { stroke: #d62b1f; stroke-width: 5; }
+  .bradet .malprick { fill: #3f8f6b; opacity: .8; pointer-events: none; }
+  .bradet .malring { fill: none; stroke: #3f8f6b; stroke-width: 5; pointer-events: none; }
+  .tur { text-align: center; font-weight: 700; color: var(--muted); min-height: 22px; margin: 2px 0 0; }
+  .pjaslista { display: grid; gap: 8px; }
+  .pjasinfo { display: flex; gap: 8px; align-items: center; }
+  .mini { flex: none; width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    background: #fbf1dc; border: 2px solid #9b7a4a; font-size: 22px; font-weight: 700;
+    font-family: "Noto Serif CJK SC", "Noto Sans CJK SC", "Songti SC", "PingFang SC", serif; }
+  .mini.rod { color: #b5302a; } .mini.svart { color: #222; }
+  #plan { flex-direction: column; }
+</style>
+</head>
+<body>
+<section id="meny" class="skarm aktiv">
+  <header class="topp">
+    <h1>Xiangqi</h1>
+    <p class="under">Kinesiskt schack – med flod och kanoner</p>
+  </header>
+  <div class="kotte-rad">
+    <canvas class="kotte" id="menyKotte" width="84" height="84" aria-hidden="true"></canvas>
+    <p class="prat">Hej! Här är pjäserna platta brickor med kinesiska tecken. Ta den andras general!</p>
+  </div>
+  <nav class="val">
+    <button class="knapp stor" id="larDig">Lär dig pjäserna</button>
+    <p class="rubrik-liten">Hur klurig ska Kotten vara?</p>
+    <div class="niva" id="nivaer">
+      <button class="knapp vald" data-niva="snall">Snäll</button>
+      <button class="knapp" data-niva="klurig">Klurig</button>
+      <button class="knapp" data-niva="mastare">Mästare</button>
+    </div>
+    <button class="knapp stor" id="motKotten">Spela mot Kotten</button>
+    <button class="knapp" id="tvaSpelare">Två spelare</button>
+  </nav>
+  <section class="kort">
+    <h2>Sju tecken att lära sig</h2>
+    <p class="muted" style="margin-top:0">Röd och svart har delvis olika tecken för samma pjäs.</p>
+    <div class="pjaslista" id="pjaslista"></div>
+  </section>
+  <section class="kort" id="ursprung"></section>
+  <details class="vuxen">
+    <summary>För dig som är vuxen</summary>
+    <p><b>Vad är spelet?</b> Xiangqi (象棋) är kinesiskt schack: två spelare, 9 × 10 linjer, pjäserna står på
+    korsningarna. Generalen bor i ett palats, elefanterna får inte gå över floden och kanonen tar genom att hoppa.
+    Den som sätter den andras general schack matt vinner.</p>
+    <p><b>Var kommer det ifrån?</b> Kina. Spelet fick sin nuvarande form under Songdynastin (960–1279) och spelas
+    i dag av väldigt många, också i Vietnam. Släkt med schack, janggi och shogi.</p>
+    <p>Kotten är en liten datorspelare som räknar i webbläsaren, på tre nivåer. Inga konton, ingen reklam,
+    inget lämnar enheten. <a href="larare.html">Lärarsidan: regler, Lgr22 och källor</a></p>
+  </details>
+  <p class="fot">Version 1 · uppdaterad 2026-12-08 · <a href="larare.html">För lärare</a></p>
+</section>
+
+<section id="spel" class="skarm">
+  <div class="spelrad">
+    <button class="knapp ikon" id="hem" aria-label="Till menyn">⌂</button>
+    <div class="titel" id="titel">Xiangqi</div>
+    <button class="knapp ikon" id="angra" aria-label="Ångra">↶</button>
+  </div>
+  <div class="besked">
+    <canvas class="kotte" id="spelKotte" width="60" height="60" aria-hidden="true"></canvas>
+    <p class="prat" id="prat" aria-live="polite"></p>
+  </div>
+  <div class="plan" id="plan">
+    <svg class="bradet" id="bradet" role="group" aria-label="Brädet"></svg>
+    <p class="tur" id="tur"></p>
+  </div>
+  <div class="verktyg">
+    <button class="knapp liten" id="namnKnapp">Göm svenska namn</button>
+    <button class="knapp liten stor dold" id="nasta">Nästa</button>
+  </div>
+</section>
+
+<script src="kotten.js"></script>
+<script src="sma-ljud.js"></script>
+<script src="ursprung.js"></script>
+<script src="motor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
